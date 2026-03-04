@@ -84,6 +84,7 @@ models/mlds_180/model_v1_v0_without_rank_dataset_1/
 |status|TEXT|Статус: `['development', 'staging', 'production', 'archive']`|
 |tag|TEXT|Тег, например, `['cv', 'nlp', ...]`|
 |type|TEXT|Тип модели: `['sklearn', 'onnx', ...]`|
+|extension|TEXT|Разрешение модели|
 |metadata|JSONB|Произвольные метаданные (метрики, гиперпараметры)|
 |created_at|TIMESTAMP|Дата создания|
 |updated_at|TIMESTAMP|Дата последнего обновления|

@@ -13,7 +13,7 @@ class ModelUpdate(BaseModel):
     description: Optional[str] = None
     status: Optional[str] = None
     tag: Optional[str] = None
-    metadata: Optional[Dict[str, Any]] = None
+    metadata: Optional[str] = None
     is_active: Optional[bool] = None
 
 
@@ -26,6 +26,7 @@ class ModelResponse(BaseModel):
     description: Optional[str] = None
     status: str
     tag: Optional[str] = None
+    extension: str
     metadata: Optional[str] = None
     created_at: Optional[datetime] = None
     updated_at: Optional[datetime] = None

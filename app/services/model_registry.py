@@ -36,10 +36,8 @@ class ModelRegistryService:
         is_active: bool = True,
     ) -> Model:
         model_id = uuid.uuid4()
-        model_metadata = metadata.copy() if metadata else {}
-        model_metadata["extension"] = extension
 
-        await self.storage_repo.upload_model(model_id, file_data, extension)
+        await self.storage_repo.upload_model(model_id, file_data, f"model.{extension}")
 
         try:
             model = await self.model_repo.create(
@@ -48,25 +46,25 @@ class ModelRegistryService:
                 version=version,
                 team=team,
                 type=type,
+                extension=extension,
                 description=description,
                 status=status,
                 tag=tag,
-                metadata=model_metadata,
+                metadata=metadata,
                 is_active=is_active,
             )
         except Exception:
-            await self.storage_repo.delete_model(model_id, extension)
+            await self.storage_repo.delete_model(model_id, f"model.{extension}")
             raise
 
         return model
 
     async def download_model(self, model_id: uuid.UUID) -> bytes:
         model = await self.model_repo.get(model_id)
-        metadata = json.loads(model.metadata)
-        extension = metadata["extension"]
+        extension = model.extension
         if not extension:
             raise ValueError(f"Model {model_id} has no extension in metadata")
-        return await self.storage_repo.download_model(model_id, extension)
+        return await self.storage_repo.download_model(model_id, f"model.{extension}")
 
     async def update_model(
         self,

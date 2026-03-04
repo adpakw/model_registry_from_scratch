@@ -9,6 +9,7 @@ CREATE TABLE IF NOT EXISTS models (
     status TEXT NOT NULL DEFAULT 'development',
     tag TEXT,
     type TEXT NOT NULL,
+    extension TEXT NOT NULL,
     metadata TEXT,
     created_at TIMESTAMP DEFAULT NOW(),
     updated_at TIMESTAMP DEFAULT NOW(),

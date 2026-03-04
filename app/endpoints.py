@@ -39,12 +39,11 @@ async def download_model(
     try:
         file_data = await service.download_model(model_id)
         model = await service.get_model(model_id)
-        extension = model.metadata["extension"]
-        filename = f"{model.name}.{extension}"
+        extension = model.extension
+        filename = f"model.{extension}"
     except ModelNotFoundError as e:
         raise HTTPException(status_code=404, detail=str(e))
     except ValueError as e:
-        raise
         raise HTTPException(status_code=400, detail=str(e))
 
     return Response(
@@ -68,13 +67,6 @@ async def create_model(
     is_active: bool = Form(True),
     service: ModelRegistryService = Depends(get_registry_service),
 ):
-    meta_dict = {}
-    if metadata:
-        try:
-            meta_dict = json.loads(metadata)
-        except json.JSONDecodeError:
-            raise HTTPException(status_code=400, detail="Invalid JSON in metadata")
-
     if not file.filename:
         raise HTTPException(status_code=400, detail="File must have a name")
     extension = file.filename.split(".")[-1]
@@ -92,7 +84,7 @@ async def create_model(
             description=description,
             status=status,
             tag=tag,
-            metadata=meta_dict,
+            metadata=metadata,
             is_active=is_active,
         )
     except Exception as e:

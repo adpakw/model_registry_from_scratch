@@ -14,6 +14,7 @@ class Model(BaseModel):
     description: Optional[str] = None
     status: str = "development"
     tag: Optional[str] = None
+    extension: str
     metadata: Optional[str] = None
     created_at: Optional[datetime.datetime] = None
     updated_at: Optional[datetime.datetime] = None

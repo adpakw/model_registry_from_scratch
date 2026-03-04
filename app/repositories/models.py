@@ -1,3 +1,4 @@
+import json
 import uuid
 from dataclasses import dataclass
 from typing import Any, Dict, Mapping, Optional, Sequence
@@ -16,15 +17,16 @@ class ModelPostgresStorage:
         version: str,
         team: str,
         type: str,
+        extension: str,
         description: Optional[str] = None,
         status: str = "development",
         tag: Optional[str] = None,
-        metadata: Optional[Dict[str, Any]] = None,
+        metadata: Optional[str] = None,
         is_active: bool = True,
     ) -> Mapping[str, Any]:
         query = """
-            INSERT INTO models (id, name, version, team, description, status, tag, type, metadata, is_active)
-            VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
+            INSERT INTO models (id, name, version, team, description, status, tag, type, extension, metadata, is_active)
+            VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
             RETURNING *
         """
         async with get_pg_connection() as connection:
@@ -38,7 +40,8 @@ class ModelPostgresStorage:
                 status,
                 tag,
                 type,
-                str(metadata),
+                extension,
+                metadata,
                 is_active,
             )
             return dict(row)
@@ -114,10 +117,11 @@ class ModelRepository:
         version: str,
         team: str,
         type: str,
+        extension: str,
         description: Optional[str] = None,
         status: str = "development",
         tag: Optional[str] = None,
-        metadata: Optional[Dict[str, Any]] = None,
+        metadata: Optional[str] = None,
         is_active: bool = True,
     ) -> Model:
         raw_model = await self.model_postgres_storage.create(
@@ -126,6 +130,7 @@ class ModelRepository:
             version=version,
             team=team,
             type=type,
+            extension=extension,
             description=description,
             status=status,
             tag=tag,
