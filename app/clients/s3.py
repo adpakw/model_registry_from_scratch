@@ -16,7 +16,7 @@ class MinioClient:
     async def _get_client(self):
         return self.session.create_client(
             "s3",
-            endpoint_url=f'http{"s" if self.secure else ""}://{self.endpoint}',
+            endpoint_url=f'http://{self.endpoint}',
             aws_access_key_id=self.access_key,
             aws_secret_access_key=self.secret_key,
             use_ssl=self.secure,

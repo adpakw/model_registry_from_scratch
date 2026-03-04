@@ -9,7 +9,7 @@ CREATE TABLE IF NOT EXISTS models (
     status TEXT NOT NULL DEFAULT 'development',
     tag TEXT,
     type TEXT NOT NULL,
-    metadata JSONB,
+    metadata TEXT,
     created_at TIMESTAMP DEFAULT NOW(),
     updated_at TIMESTAMP DEFAULT NOW(),
     is_active BOOLEAN NOT NULL DEFAULT TRUE

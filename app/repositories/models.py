@@ -38,7 +38,7 @@ class ModelPostgresStorage:
                 status,
                 tag,
                 type,
-                metadata,
+                str(metadata),
                 is_active,
             )
             return dict(row)
